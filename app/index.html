@@ -138,6 +138,7 @@
         <div class="title">Quick Status</div>
         <div class="kpi" id="kpiTasks">Loading...</div>
         <div class="small">Source: live CSVs</div>
+        <div class="small" id="dashboardHealth" style="margin-top:4px;"></div>
         <button class="secondary" style="margin-top:8px;" id="refreshDash">Refresh Dashboard</button>
       </div>
     </div>
@@ -221,6 +222,9 @@
         <li>Viewer: read-only</li>
       </ul>
       <div class="small" style="margin-top:8px;">No role except Owner can modify backend/code settings.</div>
+      <div class="small guide-links" style="margin-top:6px;">
+        <a href="#correctionsCard" id="jumpToCorrections">Jump to Corrections</a>
+      </div>
       <button id="openRoleHelp" class="link-btn" type="button" style="margin-top:8px;">Popup: approval and edit rules</button>
     </div>
 
@@ -231,6 +235,8 @@
         <a href="#rolePolicyCard">View role policy</a>
         <a href="./quick_guide.html" target="_blank" rel="noopener">Open quick guide</a>
       </div>
+      <details id="correctionsDetails" style="margin-top:8px;">
+        <summary class="small" style="cursor:pointer;">Open corrections form and review queue</summary>
       <div class="row two" style="margin-top:8px;">
         <div>
           <label>Commenter Name</label><input id="correctionReporter" placeholder="Example: Abel" />
@@ -266,6 +272,7 @@
         </thead>
         <tbody id="correctionBody"></tbody>
       </table>
+      </details>
     </div>
 
     <div class="row two" style="margin-top:10px;">
@@ -378,6 +385,7 @@
     const refreshDash = document.getElementById('refreshDash');
 
     const kpiTasks = document.getElementById('kpiTasks');
+    const dashboardHealth = document.getElementById('dashboardHealth');
     const kpiInflow = document.getElementById('kpiInflow');
     const kpiSpend = document.getElementById('kpiSpend');
     const kpiNet = document.getElementById('kpiNet');
@@ -406,6 +414,8 @@
     const ohsNote = document.getElementById('ohsNote');
     const correctionsCard = document.getElementById('correctionsCard');
     const correctionPolicy = document.getElementById('correctionPolicy');
+    const correctionsDetails = document.getElementById('correctionsDetails');
+    const jumpToCorrections = document.getElementById('jumpToCorrections');
     const correctionReporter = document.getElementById('correctionReporter');
     const correctionSection = document.getElementById('correctionSection');
     const correctionDate = document.getElementById('correctionDate');
@@ -423,6 +433,7 @@
     const guideModal = document.getElementById('guideModal');
 
     const correctionStoreKey = 'ezimbamgodi.corrections.v1';
+    const dashboardStableKey = 'ezimbamgodi.dashboard.stable.v1';
     const sectionHelpMap = {
       daily_shift_log: '../data/live/daily_shift_log.csv',
       water_log: '../data/live/water_log.csv',
@@ -458,10 +469,11 @@
     async function loadCSV(path) {
       try {
         const res = await fetch(path, { cache: 'no-store' });
-        if (!res.ok) return [];
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
         return parseCSV(await res.text());
-      } catch {
-        return [];
+      } catch (error) {
+        console.warn(`CSV load failed: ${path}`, error);
+        return null;
       }
     }
 
@@ -563,6 +575,78 @@
       localStorage.setItem(correctionStoreKey, JSON.stringify(rows));
     }
 
+    function saveStableDashboardState() {
+      const snapshot = {
+        saved_at: new Date().toISOString(),
+        kpiTasks: kpiTasks.textContent,
+        kpiInflow: kpiInflow.textContent,
+        kpiSpend: kpiSpend.textContent,
+        kpiNet: kpiNet.textContent,
+        kpiNetColor: kpiNet.style.color,
+        kpiMeters: kpiMeters.textContent,
+        financeWidth: financeBar.style.width,
+        financeBg: financeBar.style.background,
+        financeText: financeBarText.textContent,
+        depthNote: depthNote.textContent,
+        kpiWeeklyBurn: kpiWeeklyBurn.textContent,
+        kpiRunway: kpiRunway.textContent,
+        kpiProjection: kpiProjection.textContent,
+        kpiSignal: kpiSignal.textContent,
+        kpiSignalColor: kpiSignal.style.color,
+        forecastNote: forecastNote.textContent,
+        riskSummary: riskSummary.textContent,
+        riskTrend: riskTrend.textContent,
+        ohsNote: ohsNote.textContent,
+        kpiShifts: kpiShifts.textContent,
+        kpiSafetyCoverage: kpiSafetyCoverage.textContent,
+        kpiWaterIncidents: kpiWaterIncidents.textContent,
+        kpiComplianceExpired: kpiComplianceExpired.textContent,
+        planSummary: planSummary.textContent,
+        assetSummary: assetSummary.textContent,
+        stockSummary: stockSummary.textContent,
+      };
+      localStorage.setItem(dashboardStableKey, JSON.stringify(snapshot));
+    }
+
+    function restoreStableDashboardState() {
+      try {
+        const raw = localStorage.getItem(dashboardStableKey);
+        if (!raw) return false;
+        const snapshot = JSON.parse(raw);
+        if (!snapshot || typeof snapshot !== 'object') return false;
+
+        kpiTasks.textContent = safeText(snapshot.kpiTasks) || kpiTasks.textContent;
+        kpiInflow.textContent = safeText(snapshot.kpiInflow) || kpiInflow.textContent;
+        kpiSpend.textContent = safeText(snapshot.kpiSpend) || kpiSpend.textContent;
+        kpiNet.textContent = safeText(snapshot.kpiNet) || kpiNet.textContent;
+        kpiNet.style.color = safeText(snapshot.kpiNetColor) || kpiNet.style.color;
+        kpiMeters.textContent = safeText(snapshot.kpiMeters) || kpiMeters.textContent;
+        financeBar.style.width = safeText(snapshot.financeWidth) || financeBar.style.width;
+        financeBar.style.background = safeText(snapshot.financeBg) || financeBar.style.background;
+        financeBarText.textContent = safeText(snapshot.financeText) || financeBarText.textContent;
+        depthNote.textContent = safeText(snapshot.depthNote) || depthNote.textContent;
+        kpiWeeklyBurn.textContent = safeText(snapshot.kpiWeeklyBurn) || kpiWeeklyBurn.textContent;
+        kpiRunway.textContent = safeText(snapshot.kpiRunway) || kpiRunway.textContent;
+        kpiProjection.textContent = safeText(snapshot.kpiProjection) || kpiProjection.textContent;
+        kpiSignal.textContent = safeText(snapshot.kpiSignal) || kpiSignal.textContent;
+        kpiSignal.style.color = safeText(snapshot.kpiSignalColor) || kpiSignal.style.color;
+        forecastNote.textContent = safeText(snapshot.forecastNote) || forecastNote.textContent;
+        riskSummary.textContent = safeText(snapshot.riskSummary) || riskSummary.textContent;
+        riskTrend.textContent = safeText(snapshot.riskTrend) || riskTrend.textContent;
+        ohsNote.textContent = safeText(snapshot.ohsNote) || ohsNote.textContent;
+        kpiShifts.textContent = safeText(snapshot.kpiShifts) || kpiShifts.textContent;
+        kpiSafetyCoverage.textContent = safeText(snapshot.kpiSafetyCoverage) || kpiSafetyCoverage.textContent;
+        kpiWaterIncidents.textContent = safeText(snapshot.kpiWaterIncidents) || kpiWaterIncidents.textContent;
+        kpiComplianceExpired.textContent = safeText(snapshot.kpiComplianceExpired) || kpiComplianceExpired.textContent;
+        planSummary.textContent = safeText(snapshot.planSummary) || planSummary.textContent;
+        assetSummary.textContent = safeText(snapshot.assetSummary) || assetSummary.textContent;
+        stockSummary.textContent = safeText(snapshot.stockSummary) || stockSummary.textContent;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
     function esc(v) {
       return safeText(v)
         .replace(/&/g, '&amp;')
@@ -641,6 +725,7 @@
       setCorrectionMessage('Correction submitted for approval queue.', false);
       correctionIssue.value = '';
       correctionProposed.value = '';
+      correctionsDetails.open = false;
     }
 
     async function copyCorrectionDraft() {
@@ -717,42 +802,48 @@
     }
 
     async function refreshDashboard() {
-      const [costs, equity, shifts, assets, stock, water, compliance, progressSnapshot, planRows, depthHistory] = await Promise.all([
-        loadCSV('../data/live/cost_log.csv'),
-        loadCSV('../data/live/equity_ledger.csv'),
-        loadCSV('../data/live/daily_shift_log.csv'),
-        loadCSV('../data/live/asset_register.csv'),
-        loadCSV('../data/live/consumables_stock.csv'),
-        loadCSV('../data/live/water_log.csv'),
-        loadCSV('../data/live/compliance_register.csv'),
-        loadCSV('../data/live/progress_snapshot.csv'),
-        loadCSV('../data/live/project_plan_overview.csv'),
-        loadCSV('../data/live/shaft_depth_history.csv'),
-      ]);
+      dashboardHealth.style.color = 'var(--muted)';
+      dashboardHealth.textContent = 'Refreshing dashboard data...';
+      try {
+        const [costs, equity, shifts, assets, stock, water, compliance, progressSnapshot, planRows, depthHistory] = await Promise.all([
+          loadCSV('../data/live/cost_log.csv'),
+          loadCSV('../data/live/equity_ledger.csv'),
+          loadCSV('../data/live/daily_shift_log.csv'),
+          loadCSV('../data/live/asset_register.csv'),
+          loadCSV('../data/live/consumables_stock.csv'),
+          loadCSV('../data/live/water_log.csv'),
+          loadCSV('../data/live/compliance_register.csv'),
+          loadCSV('../data/live/progress_snapshot.csv'),
+          loadCSV('../data/live/project_plan_overview.csv'),
+          loadCSV('../data/live/shaft_depth_history.csv'),
+        ]);
+        if ([costs, equity, shifts, assets, stock, water, compliance, progressSnapshot, planRows, depthHistory].some(v => v === null)) {
+          throw new Error('One or more CSV sources could not be loaded.');
+        }
 
-      const inflow = equity.reduce((s, r) => s + n(r.amount_usd), 0);
-      const spend = costs.reduce((s, r) => s + n(r.amount_usd), 0);
-      const net = inflow - spend;
-      const metersFromLogs = shifts.reduce((s, r) => s + n(r.meters_advanced), 0);
-      const latestDepth = depthHistory.length ? depthHistory[depthHistory.length - 1] : null;
-      const latestSnapshot = progressSnapshot.length ? progressSnapshot[progressSnapshot.length - 1] : null;
-      const currentDepth = latestDepth
-        ? n(latestDepth.shaft_depth_m)
-        : (latestSnapshot ? n(latestSnapshot.current_shaft_depth_m) : metersFromLogs);
+        const inflow = equity.reduce((s, r) => s + n(r.amount_usd), 0);
+        const spend = costs.reduce((s, r) => s + n(r.amount_usd), 0);
+        const net = inflow - spend;
+        const metersFromLogs = shifts.reduce((s, r) => s + n(r.meters_advanced), 0);
+        const latestDepth = depthHistory.length ? depthHistory[depthHistory.length - 1] : null;
+        const latestSnapshot = progressSnapshot.length ? progressSnapshot[progressSnapshot.length - 1] : null;
+        const currentDepth = latestDepth
+          ? n(latestDepth.shaft_depth_m)
+          : (latestSnapshot ? n(latestSnapshot.current_shaft_depth_m) : metersFromLogs);
 
-      kpiInflow.textContent = usd(inflow);
-      kpiSpend.textContent = usd(spend);
-      kpiNet.textContent = usd(net);
-      kpiNet.style.color = net >= 0 ? 'var(--ok)' : '#9f2f2f';
-      kpiMeters.textContent = `${currentDepth.toFixed(2)} m`;
-      if (latestDepth) {
-        depthNote.textContent = `Depth from shaft history (${latestDepth.measurement_date || '-'}) using total-depth readings.`;
-      } else if (latestSnapshot) {
-        depthNote.textContent = `Depth from verified snapshot (${latestSnapshot.snapshot_date || '-'}) rather than summed historic meters.`;
-      } else {
-        depthNote.textContent = 'No snapshot provided; using summed shift meters from logs.';
-      }
-      kpiTasks.textContent = `${costs.length} cost rows | ${equity.length} funding rows | ${shifts.length} shift rows`;
+        kpiInflow.textContent = usd(inflow);
+        kpiSpend.textContent = usd(spend);
+        kpiNet.textContent = usd(net);
+        kpiNet.style.color = net >= 0 ? 'var(--ok)' : '#9f2f2f';
+        kpiMeters.textContent = `${currentDepth.toFixed(2)} m`;
+        if (latestDepth) {
+          depthNote.textContent = `Depth from shaft history (${latestDepth.measurement_date || '-'}) using total-depth readings.`;
+        } else if (latestSnapshot) {
+          depthNote.textContent = `Depth from verified snapshot (${latestSnapshot.snapshot_date || '-'}) rather than summed historic meters.`;
+        } else {
+          depthNote.textContent = 'No snapshot provided; using summed shift meters from logs.';
+        }
+        kpiTasks.textContent = `${costs.length} cost rows | ${equity.length} funding rows | ${shifts.length} shift rows`;
 
       planBody.innerHTML = '';
       if (!planRows.length) {
@@ -965,15 +1056,27 @@
         : (lastWeek > firstWeek ? 'worsening' : 'flat');
       riskTrend.textContent = `4-week trend (oldest->latest): ${weeklyRiskCounts.join(' -> ')} (${direction})`;
 
-      const shiftsLogged = shifts.length;
-      const safetyNoted = shifts.filter(r => safeText(r.safety_notes) !== '').length;
-      const safetyCoverage = shiftsLogged > 0 ? (safetyNoted / shiftsLogged) * 100 : 0;
+        const shiftsLogged = shifts.length;
+        const safetyNoted = shifts.filter(r => safeText(r.safety_notes) !== '').length;
+        const safetyCoverage = shiftsLogged > 0 ? (safetyNoted / shiftsLogged) * 100 : 0;
 
-      kpiShifts.textContent = `${shiftsLogged}`;
-      kpiSafetyCoverage.textContent = `${safetyCoverage.toFixed(1)}%`;
-      kpiWaterIncidents.textContent = `${incidentMentions}`;
-      kpiComplianceExpired.textContent = `${expired}`;
-      ohsNote.textContent = `Simple OHS view from shift safety notes, water/pump issue logs, and compliance register. Due soon: ${dueSoon}.`;
+        kpiShifts.textContent = `${shiftsLogged}`;
+        kpiSafetyCoverage.textContent = `${safetyCoverage.toFixed(1)}%`;
+        kpiWaterIncidents.textContent = `${incidentMentions}`;
+        kpiComplianceExpired.textContent = `${expired}`;
+        ohsNote.textContent = `Simple OHS view from shift safety notes, water/pump issue logs, and compliance register. Due soon: ${dueSoon}.`;
+
+        saveStableDashboardState();
+        dashboardHealth.style.color = 'var(--muted)';
+        dashboardHealth.textContent = `Refresh OK (${new Date().toLocaleString()})`;
+      } catch (error) {
+        const restored = restoreStableDashboardState();
+        dashboardHealth.style.color = '#9f2f2f';
+        dashboardHealth.textContent = restored
+          ? 'Refresh failed; reverted to most recent stable state.'
+          : 'Refresh failed; no stable snapshot found, retaining current screen values.';
+        console.error('Dashboard refresh failure:', error);
+      }
     }
 
     function applyRolePolicy() {
@@ -1019,6 +1122,11 @@
     openGuidePopup.addEventListener('click', openGuide);
     openRoleHelp.addEventListener('click', openGuide);
     closeGuidePopup.addEventListener('click', closeGuide);
+    jumpToCorrections.addEventListener('click', (event) => {
+      event.preventDefault();
+      correctionsDetails.open = !correctionsDetails.open;
+      correctionsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     guideModal.addEventListener('click', (event) => {
       if (event.target === guideModal) closeGuide();
     });

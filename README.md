@@ -2,6 +2,13 @@
 
 Small-mine live execution workspace.
 
+## Live App
+
+- Live site: https://tuls78.github.io/ezimbamgodi-live-site/
+- Quick guide page: https://tuls78.github.io/ezimbamgodi-live-site/app/quick_guide.html
+
+This project is published with GitHub Pages and the root page redirects to the live dashboard.
+
 ## Start Here
 
 1. Open `sprints/SPRINTS_LIVE_TRACKER.md`.

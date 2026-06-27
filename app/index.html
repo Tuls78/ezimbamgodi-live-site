@@ -56,6 +56,52 @@
     .sev-high { color: #9f2f2f; font-weight: 700; }
     .sev-med { color: #b35c00; font-weight: 700; }
     .sev-low { color: #1d7f3f; font-weight: 700; }
+    .link-btn {
+      background: transparent;
+      color: var(--accent);
+      border: none;
+      padding: 0;
+      margin-right: 8px;
+      width: auto;
+      font-size: 0.82rem;
+      text-decoration: underline;
+    }
+    .guide-links a { color: var(--accent); text-decoration: underline; margin-right: 10px; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 12px;
+    }
+    .modal.open { display: flex; }
+    .modal-panel {
+      width: min(680px, 96vw);
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 12px;
+    }
+    .modal-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .tip {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      line-height: 15px;
+      text-align: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: help;
+      margin-left: 4px;
+      vertical-align: text-top;
+      background: #f8fbfb;
+    }
   </style>
 </head>
 <body>
@@ -93,6 +139,16 @@
         <div class="kpi" id="kpiTasks">Loading...</div>
         <div class="small">Source: live CSVs</div>
         <button class="secondary" style="margin-top:8px;" id="refreshDash">Refresh Dashboard</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="title">Quick Guide and Navigation</div>
+      <div class="small guide-links">
+        <a href="#rolePolicyCard">Role Policy</a>
+        <a href="#correctionsCard">Corrections</a>
+        <a href="./quick_guide.html" target="_blank" rel="noopener">How to Use (Quick Guide)</a>
+        <button id="openGuidePopup" class="link-btn" type="button">Open Popup Guide</button>
       </div>
     </div>
 
@@ -156,7 +212,7 @@
       </div>
     </div>
 
-    <div class="card" style="margin-top:10px;">
+    <div class="card" style="margin-top:10px;" id="rolePolicyCard">
       <div class="title">Role Policy</div>
       <ul>
         <li>Owner: full data + sprint control</li>
@@ -165,6 +221,51 @@
         <li>Viewer: read-only</li>
       </ul>
       <div class="small" style="margin-top:8px;">No role except Owner can modify backend/code settings.</div>
+      <button id="openRoleHelp" class="link-btn" type="button" style="margin-top:8px;">Popup: approval and edit rules</button>
+    </div>
+
+    <div class="card" style="margin-top:10px;" id="correctionsCard">
+      <div class="title">Corrections and Review Comments</div>
+      <div class="small" id="correctionPolicy">AD/CD and Onsite can submit corrections. Owner/AD-CD can approve or reject. Approver cannot be the same as the commenter.</div>
+      <div class="small guide-links" style="margin-top:6px;">
+        <a href="#rolePolicyCard">View role policy</a>
+        <a href="./quick_guide.html" target="_blank" rel="noopener">Open quick guide</a>
+      </div>
+      <div class="row two" style="margin-top:8px;">
+        <div>
+          <label>Commenter Name</label><input id="correctionReporter" placeholder="Example: Abel" />
+          <label style="margin-top:8px;">Section</label>
+          <select id="correctionSection">
+            <option value="daily_shift_log">Daily Shift Log</option>
+            <option value="water_log">Water Log</option>
+            <option value="cost_log">Cost Log</option>
+            <option value="equity_ledger">Equity Ledger</option>
+            <option value="asset_register">Asset Register</option>
+            <option value="consumables_stock">Consumables Stock</option>
+            <option value="compliance_register">Compliance Register</option>
+            <option value="project_plan_overview">Project Plan Overview</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="small" style="margin-top:4px;" id="correctionSectionHint">Target data file: ../data/live/daily_shift_log.csv</div>
+          <label style="margin-top:8px;">Reference Date (optional)</label><input id="correctionDate" type="date" />
+        </div>
+        <div>
+          <label>Approver Name (for review action)<span class="tip" title="Only for review: Owner/AD-CD enters approver name before Approve/Reject. Approver must be different from commenter." aria-label="Approver guidance">?</span></label><input id="correctionApprover" placeholder="Example: CD / Owner / AD" />
+          <label style="margin-top:8px;">Issue Seen<span class="tip" title="Describe exactly what is wrong in the current entry (especially WhatsApp-derived items)." aria-label="Issue guidance">?</span></label><textarea id="correctionIssue" rows="2" placeholder="What is wrong in WhatsApp-derived entry or current data?"></textarea>
+          <label style="margin-top:8px;">Correct Information<span class="tip" title="Provide the corrected value/text clearly, with unit/date if relevant." aria-label="Correct information guidance">?</span></label><textarea id="correctionProposed" rows="2" placeholder="Write the corrected value/text clearly."></textarea>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:8px;">
+        <button id="submitCorrection">Submit Correction</button>
+        <button class="secondary" id="copyCorrection">Copy WhatsApp Draft</button>
+      </div>
+      <div class="small" style="margin-top:8px;" id="correctionMessage"></div>
+      <table style="margin-top:8px;">
+        <thead>
+          <tr><th>Date</th><th>Section</th><th>Commenter</th><th>Issue</th><th>Correction</th><th>Status</th><th>Review</th></tr>
+        </thead>
+        <tbody id="correctionBody"></tbody>
+      </table>
     </div>
 
     <div class="row two" style="margin-top:10px;">
@@ -173,7 +274,7 @@
         <div class="small" id="assetSummary">Loading asset register...</div>
         <table style="margin-top:8px;">
           <thead>
-            <tr><th>Asset</th><th>Condition</th><th>Last Service</th><th>Owner</th></tr>
+            <tr><th>Asset</th><th>Condition</th><th>Last Service</th><th>Buyer/Purchased by</th></tr>
           </thead>
           <tbody id="assetBody"></tbody>
         </table>
@@ -252,6 +353,20 @@
     </div>
   </div>
 
+  <div id="guideModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="guideModalTitle">
+    <div class="modal-panel">
+      <div class="modal-title" id="guideModalTitle">Quick Tool Guide</div>
+      <ul>
+        <li>AD/CD and Onsite: submit correction comments when WhatsApp-derived info is wrong.</li>
+        <li>Owner/AD-CD: review pending corrections, but approver must be different from commenter.</li>
+        <li>Use name codes for consistency: AD (Abel Dhewa), CD (Charles Dhewa), TN (Thulani Ncube).</li>
+        <li>Use section dropdown in Corrections to target the right data file before submitting.</li>
+      </ul>
+      <div class="small">Need full instructions? Open <a href="./quick_guide.html" target="_blank" rel="noopener">How to Use (Quick Guide)</a>.</div>
+      <button id="closeGuidePopup" class="secondary" style="margin-top:10px;">Close</button>
+    </div>
+  </div>
+
   <script>
     const role = document.getElementById('role');
     const permissionNote = document.getElementById('permissionNote');
@@ -289,6 +404,36 @@
     const kpiWaterIncidents = document.getElementById('kpiWaterIncidents');
     const kpiComplianceExpired = document.getElementById('kpiComplianceExpired');
     const ohsNote = document.getElementById('ohsNote');
+    const correctionsCard = document.getElementById('correctionsCard');
+    const correctionPolicy = document.getElementById('correctionPolicy');
+    const correctionReporter = document.getElementById('correctionReporter');
+    const correctionSection = document.getElementById('correctionSection');
+    const correctionDate = document.getElementById('correctionDate');
+    const correctionApprover = document.getElementById('correctionApprover');
+    const correctionIssue = document.getElementById('correctionIssue');
+    const correctionProposed = document.getElementById('correctionProposed');
+    const submitCorrection = document.getElementById('submitCorrection');
+    const copyCorrection = document.getElementById('copyCorrection');
+    const correctionBody = document.getElementById('correctionBody');
+    const correctionMessage = document.getElementById('correctionMessage');
+    const correctionSectionHint = document.getElementById('correctionSectionHint');
+    const openGuidePopup = document.getElementById('openGuidePopup');
+    const openRoleHelp = document.getElementById('openRoleHelp');
+    const closeGuidePopup = document.getElementById('closeGuidePopup');
+    const guideModal = document.getElementById('guideModal');
+
+    const correctionStoreKey = 'ezimbamgodi.corrections.v1';
+    const sectionHelpMap = {
+      daily_shift_log: '../data/live/daily_shift_log.csv',
+      water_log: '../data/live/water_log.csv',
+      cost_log: '../data/live/cost_log.csv',
+      equity_ledger: '../data/live/equity_ledger.csv',
+      asset_register: '../data/live/asset_register.csv',
+      consumables_stock: '../data/live/consumables_stock.csv',
+      compliance_register: '../data/live/compliance_register.csv',
+      project_plan_overview: '../data/live/project_plan_overview.csv',
+      other: 'Describe the target section clearly in the issue text.'
+    };
 
     function splitCsvLine(line) {
       return line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => {
@@ -365,6 +510,210 @@
 
     function inRange(d, from, to) {
       return d && d >= from && d <= to;
+    }
+
+    function personCode(nameText) {
+      const raw = safeText(nameText).toLowerCase();
+      if (!raw) return '-';
+      if (['ad', 'cd', 'tn'].includes(raw.toUpperCase())) return raw.toUpperCase();
+      if (raw.includes('abel') || raw.includes('dhewa, abel') || raw === 'a.d') return 'AD';
+      if (raw.includes('charles') || raw.includes('dhewa, charles') || raw === 'c.d') return 'CD';
+      if (raw.includes('thulani') || raw.includes('ncube') || raw === 'tn') return 'TN';
+      return safeText(nameText);
+    }
+
+    function normalizeIdentity(nameText) {
+      return safeText(personCode(nameText)).toLowerCase();
+    }
+
+    function setSectionHint() {
+      const target = sectionHelpMap[correctionSection.value] || sectionHelpMap.other;
+      correctionSectionHint.textContent = `Target data file: ${target}`;
+    }
+
+    function openGuide() {
+      guideModal.classList.add('open');
+      guideModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeGuide() {
+      guideModal.classList.remove('open');
+      guideModal.setAttribute('aria-hidden', 'true');
+    }
+
+    function canSubmitCorrection(roleValue) {
+      return ['adcd', 'onsite'].includes(roleValue);
+    }
+
+    function canApproveCorrection(roleValue) {
+      return ['owner', 'adcd'].includes(roleValue);
+    }
+
+    function getCorrections() {
+      try {
+        const raw = localStorage.getItem(correctionStoreKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setCorrections(rows) {
+      localStorage.setItem(correctionStoreKey, JSON.stringify(rows));
+    }
+
+    function esc(v) {
+      return safeText(v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shortText(v, maxLen) {
+      const t = safeText(v);
+      return t.length > maxLen ? `${t.slice(0, maxLen - 1)}...` : t;
+    }
+
+    function setCorrectionMessage(text, isBad) {
+      correctionMessage.textContent = text;
+      correctionMessage.style.color = isBad ? '#9f2f2f' : 'var(--muted)';
+    }
+
+    function renderCorrections() {
+      const rows = getCorrections().sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+      correctionBody.innerHTML = '';
+
+      if (!rows.length) {
+        correctionBody.innerHTML = '<tr><td colspan="7" class="small">No correction comments yet.</td></tr>';
+        return;
+      }
+
+      rows.slice(0, 25).forEach(r => {
+        const status = safeText(r.status || 'pending').toLowerCase();
+        const tagClass = status === 'approved' ? 'ok' : (status === 'rejected' ? 'bad' : 'warn');
+        const reviewActions = status !== 'pending' || !canApproveCorrection(role.value)
+          ? esc(safeText(r.review_note || r.reviewed_by || '-'))
+          : `<button class="link-btn" data-action="approve" data-id="${esc(r.id)}">Approve</button><button class="link-btn" data-action="reject" data-id="${esc(r.id)}">Reject</button>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${esc((r.created_at || '').slice(0, 10) || '-')}</td><td>${esc(r.section || '-')}</td><td>${esc(personCode(r.reporter || '-'))}</td><td title="${esc(r.issue || '')}">${esc(shortText(r.issue, 58) || '-')}</td><td title="${esc(r.proposed_fix || '')}">${esc(shortText(r.proposed_fix, 58) || '-')}</td><td><span class="tag ${tagClass}">${esc(status || '-')}</span></td><td>${reviewActions}</td>`;
+        correctionBody.appendChild(tr);
+      });
+    }
+
+    function submitCorrectionRequest() {
+      if (!canSubmitCorrection(role.value)) {
+        setCorrectionMessage('Only AD/CD or Onsite can submit corrections.', true);
+        return;
+      }
+
+      const reporter = safeText(correctionReporter.value);
+      const issue = safeText(correctionIssue.value);
+      const proposedFix = safeText(correctionProposed.value);
+      if (!reporter || !issue || !proposedFix) {
+        setCorrectionMessage('Commenter name, issue, and corrected information are required.', true);
+        return;
+      }
+
+      const nowIso = new Date().toISOString();
+      const row = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        created_at: nowIso,
+        role: role.value,
+        section: correctionSection.value,
+        ref_date: safeText(correctionDate.value),
+        reporter,
+        issue,
+        proposed_fix: proposedFix,
+        status: 'pending',
+        reviewed_by: '',
+        reviewed_at: '',
+        review_note: ''
+      };
+
+      const rows = getCorrections();
+      rows.push(row);
+      setCorrections(rows);
+      renderCorrections();
+      setCorrectionMessage('Correction submitted for approval queue.', false);
+      correctionIssue.value = '';
+      correctionProposed.value = '';
+    }
+
+    async function copyCorrectionDraft() {
+      if (!canSubmitCorrection(role.value)) {
+        setCorrectionMessage('Only AD/CD or Onsite can draft correction comments.', true);
+        return;
+      }
+
+      const reporter = safeText(correctionReporter.value);
+      const issue = safeText(correctionIssue.value);
+      const proposedFix = safeText(correctionProposed.value);
+      if (!reporter || !issue || !proposedFix) {
+        setCorrectionMessage('Fill commenter name, issue, and corrected information before copying draft.', true);
+        return;
+      }
+
+      const draft = [
+        `CORRECTION REQUEST`,
+        `Role: ${role.value}`,
+        `Commenter: ${reporter}`,
+        `Section: ${safeText(correctionSection.value)}`,
+        `Reference date: ${safeText(correctionDate.value) || '-'}`,
+        `Issue: ${issue}`,
+        `Correct info: ${proposedFix}`,
+        `Approval needed from Owner/AD-CD (not same person as commenter).`
+      ].join('\n');
+
+      try {
+        await navigator.clipboard.writeText(draft);
+        setCorrectionMessage('WhatsApp draft copied to clipboard.', false);
+      } catch {
+        setCorrectionMessage('Clipboard copy failed in this browser context. Copy manually from fields.', true);
+      }
+    }
+
+    function reviewCorrectionRequest(action, id) {
+      if (!canApproveCorrection(role.value)) {
+        setCorrectionMessage('Only Owner or AD/CD can approve/reject corrections.', true);
+        return;
+      }
+
+      const approver = safeText(correctionApprover.value);
+      if (!approver) {
+        setCorrectionMessage('Approver name is required to review a correction.', true);
+        return;
+      }
+
+      const rows = getCorrections();
+      const idx = rows.findIndex(r => r.id === id);
+      if (idx < 0) {
+        setCorrectionMessage('Correction row not found.', true);
+        return;
+      }
+
+      const row = rows[idx];
+      if (safeText(row.status).toLowerCase() !== 'pending') {
+        setCorrectionMessage('This correction is already reviewed.', true);
+        return;
+      }
+
+      if (normalizeIdentity(row.reporter) === normalizeIdentity(approver)) {
+        setCorrectionMessage('Approver cannot be the same person as the commenter.', true);
+        return;
+      }
+
+      row.status = action === 'approve' ? 'approved' : 'rejected';
+      row.reviewed_by = personCode(approver);
+      row.reviewed_at = new Date().toISOString();
+      row.review_note = `${action === 'approve' ? 'Approved' : 'Rejected'} by ${personCode(approver)}`;
+      rows[idx] = row;
+      setCorrections(rows);
+      renderCorrections();
+      setCorrectionMessage(`Correction ${row.status}.`, false);
     }
 
     async function refreshDashboard() {
@@ -448,7 +797,7 @@
             ? 'ok'
             : (['fair', 'watch', 'needs service'].includes(cond) ? 'warn' : 'bad');
           const tr = document.createElement('tr');
-          tr.innerHTML = `<td>${r.asset_name || '-'}</td><td><span class="tag ${tagClass}">${r.condition || 'unknown'}</span></td><td>${r.last_service_date || '-'}</td><td>${r.owner || '-'}</td>`;
+          tr.innerHTML = `<td>${r.asset_name || '-'}</td><td><span class="tag ${tagClass}">${r.condition || 'unknown'}</span></td><td>${r.last_service_date || '-'}</td><td>${personCode(r.owner || '-')}</td>`;
           assetBody.appendChild(tr);
         });
         assetSummary.textContent = `Good: ${good} | Watch: ${watch} | Poor: ${bad}`;
@@ -631,23 +980,61 @@
       const r = role.value;
       const canInput = ['owner', 'adcd', 'onsite'].includes(r);
       const canControl = ['owner'].includes(r);
+      const allowCorrectionSubmit = canSubmitCorrection(r);
+      const allowCorrectionApprove = canApproveCorrection(r);
       fieldInputCard.style.opacity = canInput ? '1' : '0.55';
       sprintControlCard.style.opacity = canControl ? '1' : '0.55';
+      correctionsCard.style.opacity = (allowCorrectionSubmit || allowCorrectionApprove) ? '1' : '0.55';
       saveInput.disabled = !canInput;
       dispatchTask.disabled = !canControl;
       sessionEnd.disabled = !canControl;
+      submitCorrection.disabled = !allowCorrectionSubmit;
+      copyCorrection.disabled = !allowCorrectionSubmit;
+      correctionReporter.disabled = !allowCorrectionSubmit;
+      correctionSection.disabled = !allowCorrectionSubmit;
+      correctionDate.disabled = !allowCorrectionSubmit;
+      correctionIssue.disabled = !allowCorrectionSubmit;
+      correctionProposed.disabled = !allowCorrectionSubmit;
+      correctionApprover.disabled = !allowCorrectionApprove;
 
       if (r === 'owner') permissionNote.innerHTML = 'Full access <span class="tag ok">owner</span>';
       if (r === 'adcd') permissionNote.innerHTML = 'Input/edit data only <span class="tag warn">no backend changes</span>';
       if (r === 'onsite') permissionNote.innerHTML = 'Input logs only <span class="tag warn">no sprint control</span>';
       if (r === 'viewer') permissionNote.innerHTML = 'Read-only <span class="tag warn">no input</span>';
+
+      if (r === 'owner') correctionPolicy.textContent = 'Owner can review and approve/reject corrections submitted by AD/CD or Onsite.';
+      if (r === 'adcd') correctionPolicy.textContent = 'AD/CD can submit corrections and also review/approve (not on your own comment).';
+      if (r === 'onsite') correctionPolicy.textContent = 'Onsite can submit correction comments; Owner or AD/CD must review.';
+      if (r === 'viewer') correctionPolicy.textContent = 'Viewer can only read correction history.';
+
+      renderCorrections();
+      setSectionHint();
     }
 
     role.addEventListener('change', applyRolePolicy);
     refreshDash.addEventListener('click', refreshDashboard);
+    correctionSection.addEventListener('change', setSectionHint);
+    submitCorrection.addEventListener('click', submitCorrectionRequest);
+    copyCorrection.addEventListener('click', copyCorrectionDraft);
+    openGuidePopup.addEventListener('click', openGuide);
+    openRoleHelp.addEventListener('click', openGuide);
+    closeGuidePopup.addEventListener('click', closeGuide);
+    guideModal.addEventListener('click', (event) => {
+      if (event.target === guideModal) closeGuide();
+    });
+    correctionBody.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      const action = target.getAttribute('data-action');
+      const id = target.getAttribute('data-id');
+      if (!action || !id) return;
+      reviewCorrectionRequest(action, id);
+    });
     window.addEventListener('load', () => {
       applyRolePolicy();
       refreshDashboard();
+      renderCorrections();
+      setSectionHint();
     });
   </script>
 </body>

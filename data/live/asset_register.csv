@@ -1,0 +1,6 @@
+asset_name,asset_type,condition,last_service_date,owner,location,notes
+2HP Pump,pump,fair,2026-06-10,Abel,Main shaft,Running but monitor head performance.
+Compressor 3 piston,compressor,good,2026-05-28,Charles Dhewa,Site yard,Primary compressor in service.
+10kW Electric Motor,motor,good,2026-06-02,Charles Dhewa,Engine bay,No faults reported in latest checks.
+Jackhammer Y24,drilling tool,watch,2026-04-19,Abel,Tool store,Needs seal inspection before heavy use.
+Polypipe 100m,piping,good,2026-06-01,Abel,Shaft line,Line intact and in use.

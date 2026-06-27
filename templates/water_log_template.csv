@@ -1,0 +1,2 @@
+log_date,shift_name,pump_name,start_time,end_time,water_lpm,uptime_pct,issues,action_taken
+2026-06-27,Day,Pump-A,06:00,18:00,0,0,,

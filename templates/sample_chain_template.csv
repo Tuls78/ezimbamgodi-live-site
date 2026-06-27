@@ -1,0 +1,2 @@
+sample_id,sample_date,location_tag,sample_type,collected_by,bag_no,sent_to_lab_date,lab_name,assay_result_gt,qaqc_flag,notes
+S-001,2026-06-27,Face-46m-01,Channel,Sekuru Snr,BAG-001,,, ,,

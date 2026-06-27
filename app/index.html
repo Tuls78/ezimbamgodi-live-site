@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezimbamgodi Live App</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --ink: #1d2a32;
+      --accent: #0d6e6e;
+      --warn: #b35c00;
+      --ok: #1d7f3f;
+      --muted: #6d7a83;
+      --line: #d9e0e5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
+    .header {
+      position: sticky; top: 0; z-index: 10; padding: 12px 16px;
+      background: linear-gradient(135deg, #12343b, #0d6e6e); color: #fff;
+    }
+    .header h1 { margin: 0; font-size: 1.05rem; }
+    .header p { margin: 4px 0 0; font-size: 0.78rem; opacity: 0.9; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 860px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .title { font-size: 0.82rem; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; letter-spacing: 0.4px; }
+    .kpi { font-size: 1.35rem; font-weight: 700; }
+    .small { font-size: 0.78rem; color: var(--muted); }
+    label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, textarea, button {
+      width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.88rem;
+    }
+    button { background: var(--accent); color: #fff; border: none; cursor: pointer; }
+    button.secondary { background: #445b66; }
+    .grid2 { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; margin-left: 6px; }
+    .tag.ok { background: #e8f5ed; color: var(--ok); }
+    .tag.warn { background: #fff1e3; color: var(--warn); }
+    .tag.bad { background: #fdeaea; color: #9f2f2f; }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    .kpi-grid { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 860px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #fcfdff; }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.06rem; font-weight: 700; margin-top: 4px; }
+    .bar { height: 10px; background: #e8edf1; border-radius: 99px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: linear-gradient(90deg, #0d6e6e, #25a07f); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 7px 6px; }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    .mono { font-variant-numeric: tabular-nums; }
+    .sev-high { color: #9f2f2f; font-weight: 700; }
+    .sev-med { color: #b35c00; font-weight: 700; }
+    .sev-low { color: #1d7f3f; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Ezimbamgodi Live Project App</h1>
+    <p>Compact sprint + field data control (calendar-style single page)</p>
+  </div>
+
+  <div class="wrap">
+    <div class="row two">
+      <div class="card">
+        <div class="title">Session</div>
+        <div class="grid2">
+          <div>
+            <label>Role</label>
+            <select id="role">
+              <option value="owner">Owner</option>
+              <option value="adcd">AD/CD Finance</option>
+              <option value="onsite">Onsite Team</option>
+              <option value="viewer">Viewer</option>
+            </select>
+          </div>
+          <div>
+            <label>Active Sprint</label>
+            <select id="sprint">
+              <option>S1</option><option>S2</option><option>S3</option><option>S4</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:8px;" class="small" id="permissionNote"></div>
+      </div>
+
+      <div class="card">
+        <div class="title">Quick Status</div>
+        <div class="kpi" id="kpiTasks">Loading...</div>
+        <div class="small">Source: live CSVs</div>
+        <button class="secondary" style="margin-top:8px;" id="refreshDash">Refresh Dashboard</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="title">Progress and Finance</div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Inflow</div>
+          <div class="kpi-value mono" id="kpiInflow">USD 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Spend</div>
+          <div class="kpi-value mono" id="kpiSpend">USD 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Position</div>
+          <div class="kpi-value mono" id="kpiNet">USD 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Current Shaft Depth</div>
+          <div class="kpi-value mono" id="kpiMeters">0.00 m</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="small">Spend coverage against recorded inflow</div>
+        <div class="bar" style="margin-top:6px;"><span id="financeBar" style="width:0%"></span></div>
+        <div class="small" style="margin-top:4px;" id="financeBarText">0% of inflow used</div>
+        <div class="small" style="margin-top:4px;" id="depthNote"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="title">Project Plan Overview</div>
+      <div class="small" id="planSummary">Loading project plan...</div>
+      <table style="margin-top:8px;">
+        <thead>
+          <tr><th>#</th><th>Phase</th><th>Status</th><th>Scope</th><th>Est. Cost (USD)</th></tr>
+        </thead>
+        <tbody id="planBody"></tbody>
+      </table>
+    </div>
+
+    <div class="row two" style="margin-top:10px;">
+      <div class="card" id="fieldInputCard">
+        <div class="title">Field Input</div>
+        <label>Date</label><input id="logDate" type="date" />
+        <label style="margin-top:8px;">Meters Advanced</label><input id="meters" type="number" step="0.01" />
+        <label style="margin-top:8px;">Water LPM</label><input id="water" type="number" step="0.01" />
+        <label style="margin-top:8px;">Notes</label><textarea id="notes" rows="3"></textarea>
+        <button style="margin-top:8px;" id="saveInput">Save Input</button>
+        <div class="small" style="margin-top:6px;">MVP UI only. Wire to API/DB next step.</div>
+      </div>
+
+      <div class="card" id="sprintControlCard">
+        <div class="title">Sprint Control</div>
+        <label>New Task</label><input id="newTask" placeholder="Example: validate pump uptime trend" />
+        <label style="margin-top:8px;">Approval</label>
+        <select id="approval"><option value="approved">Approved now</option><option value="later">To do later</option></select>
+        <button style="margin-top:8px;" id="dispatchTask">Dispatch</button>
+        <button class="secondary" style="margin-top:8px;" id="sessionEnd">End Session Update</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="title">Role Policy</div>
+      <ul>
+        <li>Owner: full data + sprint control</li>
+        <li>AD/CD: input/edit data only</li>
+        <li>Onsite: input logs only</li>
+        <li>Viewer: read-only</li>
+      </ul>
+      <div class="small" style="margin-top:8px;">No role except Owner can modify backend/code settings.</div>
+    </div>
+
+    <div class="row two" style="margin-top:10px;">
+      <div class="card">
+        <div class="title">Asset Register and Condition</div>
+        <div class="small" id="assetSummary">Loading asset register...</div>
+        <table style="margin-top:8px;">
+          <thead>
+            <tr><th>Asset</th><th>Condition</th><th>Last Service</th><th>Owner</th></tr>
+          </thead>
+          <tbody id="assetBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="title">Consumables Stock Levels</div>
+        <div class="small" id="stockSummary">Loading stock levels...</div>
+        <table style="margin-top:8px;">
+          <thead>
+            <tr><th>Item</th><th>On Hand</th><th>Reorder</th><th>Status</th></tr>
+          </thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:10px;">
+      <div class="title">Forecast</div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Weekly Burn (Last 28 Days)</div>
+          <div class="kpi-value mono" id="kpiWeeklyBurn">USD 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cash Runway</div>
+          <div class="kpi-value mono" id="kpiRunway">0.0 weeks</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">30-Day Projection</div>
+          <div class="kpi-value mono" id="kpiProjection">USD 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Forecast Signal</div>
+          <div class="kpi-value" id="kpiSignal">-</div>
+        </div>
+      </div>
+      <div class="small" style="margin-top:8px;" id="forecastNote"></div>
+    </div>
+
+    <div class="row two" style="margin-top:10px;">
+      <div class="card">
+        <div class="title">Risk and Mitigation Tracker</div>
+        <div class="small" id="riskSummary">Loading risk profile...</div>
+        <div class="small" id="riskTrend"></div>
+        <table style="margin-top:8px;">
+          <thead>
+            <tr><th>Severity</th><th>Risk</th><th>Mitigation</th><th>Owner</th></tr>
+          </thead>
+          <tbody id="riskBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="title">OHS Snapshot (Simple)</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Shifts Logged</div>
+            <div class="kpi-value mono" id="kpiShifts">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Safety Notes Coverage</div>
+            <div class="kpi-value mono" id="kpiSafetyCoverage">0%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pump/Water Incidents</div>
+            <div class="kpi-value mono" id="kpiWaterIncidents">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Compliance Expired</div>
+            <div class="kpi-value mono" id="kpiComplianceExpired">0</div>
+          </div>
+        </div>
+        <div class="small" style="margin-top:8px;" id="ohsNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const role = document.getElementById('role');
+    const permissionNote = document.getElementById('permissionNote');
+    const fieldInputCard = document.getElementById('fieldInputCard');
+    const sprintControlCard = document.getElementById('sprintControlCard');
+    const saveInput = document.getElementById('saveInput');
+    const dispatchTask = document.getElementById('dispatchTask');
+    const sessionEnd = document.getElementById('sessionEnd');
+    const refreshDash = document.getElementById('refreshDash');
+
+    const kpiTasks = document.getElementById('kpiTasks');
+    const kpiInflow = document.getElementById('kpiInflow');
+    const kpiSpend = document.getElementById('kpiSpend');
+    const kpiNet = document.getElementById('kpiNet');
+    const kpiMeters = document.getElementById('kpiMeters');
+    const financeBar = document.getElementById('financeBar');
+    const financeBarText = document.getElementById('financeBarText');
+    const assetBody = document.getElementById('assetBody');
+    const stockBody = document.getElementById('stockBody');
+    const assetSummary = document.getElementById('assetSummary');
+    const stockSummary = document.getElementById('stockSummary');
+    const kpiWeeklyBurn = document.getElementById('kpiWeeklyBurn');
+    const kpiRunway = document.getElementById('kpiRunway');
+    const kpiProjection = document.getElementById('kpiProjection');
+    const kpiSignal = document.getElementById('kpiSignal');
+    const forecastNote = document.getElementById('forecastNote');
+    const depthNote = document.getElementById('depthNote');
+    const planSummary = document.getElementById('planSummary');
+    const planBody = document.getElementById('planBody');
+    const riskSummary = document.getElementById('riskSummary');
+    const riskTrend = document.getElementById('riskTrend');
+    const riskBody = document.getElementById('riskBody');
+    const kpiShifts = document.getElementById('kpiShifts');
+    const kpiSafetyCoverage = document.getElementById('kpiSafetyCoverage');
+    const kpiWaterIncidents = document.getElementById('kpiWaterIncidents');
+    const kpiComplianceExpired = document.getElementById('kpiComplianceExpired');
+    const ohsNote = document.getElementById('ohsNote');
+
+    function splitCsvLine(line) {
+      return line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v => {
+        const t = v.trim();
+        if (t.startsWith('"') && t.endsWith('"')) return t.slice(1, -1).replace(/""/g, '"');
+        return t;
+      });
+    }
+
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (!lines.length) return [];
+      const headers = splitCsvLine(lines[0]);
+      return lines.slice(1).map(line => {
+        const cols = splitCsvLine(line);
+        const row = {};
+        headers.forEach((h, i) => { row[h] = cols[i] || ''; });
+        return row;
+      });
+    }
+
+    async function loadCSV(path) {
+      try {
+        const res = await fetch(path, { cache: 'no-store' });
+        if (!res.ok) return [];
+        return parseCSV(await res.text());
+      } catch {
+        return [];
+      }
+    }
+
+    function n(v) {
+      const f = Number.parseFloat(v);
+      return Number.isFinite(f) ? f : 0;
+    }
+
+    function usd(v) {
+      return `USD ${v.toFixed(2)}`;
+    }
+
+    function day(v) {
+      const d = new Date(v);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function safeText(v) {
+      return (v || '').toString().trim();
+    }
+
+    function buildRiskRow(severity, risk, mitigation, owner) {
+      return { severity, risk, mitigation, owner };
+    }
+
+    function sevClass(sev) {
+      if (sev === 'High') return 'sev-high';
+      if (sev === 'Medium') return 'sev-med';
+      return 'sev-low';
+    }
+
+    function weekStart(d) {
+      const x = new Date(d);
+      const dayNum = (x.getDay() + 6) % 7;
+      x.setHours(0, 0, 0, 0);
+      x.setDate(x.getDate() - dayNum);
+      return x;
+    }
+
+    function weekEnd(d) {
+      const x = weekStart(d);
+      x.setDate(x.getDate() + 6);
+      x.setHours(23, 59, 59, 999);
+      return x;
+    }
+
+    function inRange(d, from, to) {
+      return d && d >= from && d <= to;
+    }
+
+    async function refreshDashboard() {
+      const [costs, equity, shifts, assets, stock, water, compliance, progressSnapshot, planRows, depthHistory] = await Promise.all([
+        loadCSV('../data/live/cost_log.csv'),
+        loadCSV('../data/live/equity_ledger.csv'),
+        loadCSV('../data/live/daily_shift_log.csv'),
+        loadCSV('../data/live/asset_register.csv'),
+        loadCSV('../data/live/consumables_stock.csv'),
+        loadCSV('../data/live/water_log.csv'),
+        loadCSV('../data/live/compliance_register.csv'),
+        loadCSV('../data/live/progress_snapshot.csv'),
+        loadCSV('../data/live/project_plan_overview.csv'),
+        loadCSV('../data/live/shaft_depth_history.csv'),
+      ]);
+
+      const inflow = equity.reduce((s, r) => s + n(r.amount_usd), 0);
+      const spend = costs.reduce((s, r) => s + n(r.amount_usd), 0);
+      const net = inflow - spend;
+      const metersFromLogs = shifts.reduce((s, r) => s + n(r.meters_advanced), 0);
+      const latestDepth = depthHistory.length ? depthHistory[depthHistory.length - 1] : null;
+      const latestSnapshot = progressSnapshot.length ? progressSnapshot[progressSnapshot.length - 1] : null;
+      const currentDepth = latestDepth
+        ? n(latestDepth.shaft_depth_m)
+        : (latestSnapshot ? n(latestSnapshot.current_shaft_depth_m) : metersFromLogs);
+
+      kpiInflow.textContent = usd(inflow);
+      kpiSpend.textContent = usd(spend);
+      kpiNet.textContent = usd(net);
+      kpiNet.style.color = net >= 0 ? 'var(--ok)' : '#9f2f2f';
+      kpiMeters.textContent = `${currentDepth.toFixed(2)} m`;
+      if (latestDepth) {
+        depthNote.textContent = `Depth from shaft history (${latestDepth.measurement_date || '-'}) using total-depth readings.`;
+      } else if (latestSnapshot) {
+        depthNote.textContent = `Depth from verified snapshot (${latestSnapshot.snapshot_date || '-'}) rather than summed historic meters.`;
+      } else {
+        depthNote.textContent = 'No snapshot provided; using summed shift meters from logs.';
+      }
+      kpiTasks.textContent = `${costs.length} cost rows | ${equity.length} funding rows | ${shifts.length} shift rows`;
+
+      planBody.innerHTML = '';
+      if (!planRows.length) {
+        planBody.innerHTML = '<tr><td colspan="5" class="small">No plan rows found. Populate data/live/project_plan_overview.csv.</td></tr>';
+        planSummary.textContent = 'Plan overview unavailable.';
+      } else {
+        const ordered = [...planRows].sort((a, b) => n(a.sequence) - n(b.sequence));
+        const requiredCost = ordered
+          .filter(r => ['required', 'in-progress'].includes((r.status || '').toLowerCase()))
+          .reduce((s, r) => s + n(r.estimated_cost_usd), 0);
+
+        ordered.slice(0, 10).forEach(r => {
+          const status = (r.status || '').toLowerCase();
+          const cls = status === 'in-progress' ? 'warn' : (status === 'required' ? 'bad' : 'ok');
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class="mono">${r.sequence || '-'}</td><td>${r.phase || '-'}</td><td><span class="tag ${cls}">${r.status || '-'}</span></td><td>${r.target_or_scope || '-'}</td><td class="mono">${n(r.estimated_cost_usd).toFixed(2)}</td>`;
+          planBody.appendChild(tr);
+        });
+        planSummary.textContent = `Current gate: water control + shaft to 50m target, then tunnel 5-9m. Indicative near-term requirement: USD ${requiredCost.toFixed(2)}.`;
+      }
+
+      const pctUsed = inflow > 0 ? (spend / inflow) * 100 : 0;
+      financeBar.style.width = `${Math.min(100, Math.max(0, pctUsed)).toFixed(1)}%`;
+      financeBar.style.background = pctUsed <= 100 ? 'linear-gradient(90deg, #0d6e6e, #25a07f)' : 'linear-gradient(90deg, #b35c00, #9f2f2f)';
+      financeBarText.textContent = `${pctUsed.toFixed(1)}% of inflow used`;
+
+      assetBody.innerHTML = '';
+      if (!assets.length) {
+        assetBody.innerHTML = '<tr><td colspan="4" class="small">No asset register rows found. Populate data/live/asset_register.csv.</td></tr>';
+        assetSummary.textContent = 'Asset condition status unavailable.';
+      } else {
+        let good = 0;
+        let watch = 0;
+        let bad = 0;
+        assets.slice(0, 8).forEach(r => {
+          const cond = (r.condition || '').toLowerCase();
+          if (['good', 'operational', 'ok'].includes(cond)) good += 1;
+          else if (['fair', 'watch', 'needs service'].includes(cond)) watch += 1;
+          else bad += 1;
+
+          const tagClass = ['good', 'operational', 'ok'].includes(cond)
+            ? 'ok'
+            : (['fair', 'watch', 'needs service'].includes(cond) ? 'warn' : 'bad');
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${r.asset_name || '-'}</td><td><span class="tag ${tagClass}">${r.condition || 'unknown'}</span></td><td>${r.last_service_date || '-'}</td><td>${r.owner || '-'}</td>`;
+          assetBody.appendChild(tr);
+        });
+        assetSummary.textContent = `Good: ${good} | Watch: ${watch} | Poor: ${bad}`;
+      }
+
+      stockBody.innerHTML = '';
+      if (!stock.length) {
+        stockBody.innerHTML = '<tr><td colspan="4" class="small">No consumables stock rows found. Populate data/live/consumables_stock.csv.</td></tr>';
+        stockSummary.textContent = 'Stock watchlist unavailable.';
+      } else {
+        let low = 0;
+        stock.slice(0, 10).forEach(r => {
+          const onHand = n(r.stock_on_hand);
+          const reorder = n(r.reorder_level);
+          const isLow = onHand <= reorder;
+          if (isLow) low += 1;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${r.item_name || '-'}</td><td class="mono">${onHand.toFixed(2)}</td><td class="mono">${reorder.toFixed(2)}</td><td><span class="tag ${isLow ? 'bad' : 'ok'}">${isLow ? 'LOW' : 'OK'}</span></td>`;
+          stockBody.appendChild(tr);
+        });
+        stockSummary.textContent = low > 0 ? `${low} item(s) at or below reorder level.` : 'All listed items above reorder level.';
+      }
+
+      const now = new Date();
+      const last28 = new Date(now);
+      last28.setDate(now.getDate() - 28);
+      const spend28 = costs
+        .filter(r => {
+          const d = day(r.cost_date);
+          return d && d >= last28 && d <= now;
+        })
+        .reduce((s, r) => s + n(r.amount_usd), 0);
+
+      let weeklyBurn = spend28 / 4;
+      if (weeklyBurn === 0 && costs.length > 1) {
+        const dated = costs
+          .map(r => ({ amount: n(r.amount_usd), d: day(r.cost_date) }))
+          .filter(r => r.d)
+          .sort((a, b) => a.d - b.d);
+        if (dated.length > 1) {
+          const daysSpan = Math.max(1, (dated[dated.length - 1].d - dated[0].d) / (1000 * 60 * 60 * 24));
+          const total = dated.reduce((s, r) => s + r.amount, 0);
+          weeklyBurn = (total / daysSpan) * 7;
+        }
+      }
+      const runway = weeklyBurn > 0 ? net / weeklyBurn : 0;
+      const projection30 = net - (weeklyBurn * (30 / 7));
+
+      kpiWeeklyBurn.textContent = usd(weeklyBurn);
+      kpiRunway.textContent = `${runway.toFixed(1)} weeks`;
+      kpiProjection.textContent = usd(projection30);
+      kpiSignal.textContent = projection30 >= 0 ? 'Stable' : 'Funding Gap';
+      kpiSignal.style.color = projection30 >= 0 ? 'var(--ok)' : '#9f2f2f';
+      forecastNote.textContent = 'Forecast uses last 28 days spend; if no recent costs exist, it falls back to historical spend-rate trend.';
+
+      const risks = [];
+      if (net < 0) {
+        risks.push(buildRiskRow('High', 'Spend exceeds recorded funding.', 'Freeze non-critical capex and raise sponsor top-up plan for next 30 days.', 'Owner / AD-CD'));
+      }
+
+      const lowItems = stock.filter(r => n(r.stock_on_hand) <= n(r.reorder_level));
+      if (lowItems.length > 0) {
+        risks.push(buildRiskRow('High', `${lowItems.length} consumable item(s) below reorder level.`, 'Prioritize low stock purchase list before next blast/production window.', 'AD / Procurement'));
+      }
+
+      const watchAssets = assets.filter(r => ['watch', 'fair', 'needs service'].includes(safeText(r.condition).toLowerCase()));
+      const badAssets = assets.filter(r => ['bad', 'poor', 'failed'].includes(safeText(r.condition).toLowerCase()));
+      if (badAssets.length > 0 || watchAssets.length > 0) {
+        const sev = badAssets.length > 0 ? 'High' : 'Medium';
+        risks.push(buildRiskRow(sev, `${badAssets.length} bad and ${watchAssets.length} watch-condition asset(s).`, 'Service critical pump/drilling assets and verify spares before shift start.', 'CD / AD'));
+      }
+
+      const shiftMentions = shifts.filter(r => /pump|water|fault|blast|safety|rust|impeller/i.test(`${r.delays || ''} ${r.safety_notes || ''}`)).length;
+      const waterMentions = water.filter(r => /issue|fault|leak|service|break/i.test(`${r.issues || ''} ${r.action_taken || ''}`)).length;
+      const incidentMentions = shiftMentions + waterMentions;
+      if (incidentMentions >= 3) {
+        risks.push(buildRiskRow('Medium', `Repeated operational incident mentions (${incidentMentions}).`, 'Hold weekly toolbox talk and close top 3 recurring causes.', 'Onsite Supervisor'));
+      }
+
+      let expired = 0;
+      let dueSoon = 0;
+      compliance.forEach(r => {
+        const expiry = day(r.expiry_date);
+        if (!expiry) return;
+        if (expiry < now) expired += 1;
+        else {
+          const diff = (expiry - now) / (1000 * 60 * 60 * 24);
+          if (diff <= 30) dueSoon += 1;
+        }
+      });
+      if (expired > 0) {
+        risks.push(buildRiskRow('High', `${expired} compliance item(s) expired.`, 'Renew lapsed legal/safety documents immediately before continued operations.', 'Owner'));
+      } else if (dueSoon > 0) {
+        risks.push(buildRiskRow('Medium', `${dueSoon} compliance item(s) due within 30 days.`, 'Schedule renewals now and confirm responsible owner/date.', 'Owner'));
+      }
+
+      if (risks.length === 0) {
+        risks.push(buildRiskRow('Low', 'No major risk flags from current data.', 'Keep weekly updates current and verify stock + safety notes every shift.', 'All'));
+      }
+
+      riskBody.innerHTML = '';
+      risks.slice(0, 8).forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="${sevClass(r.severity)}">${r.severity}</td><td>${r.risk}</td><td>${r.mitigation}</td><td>${r.owner}</td>`;
+        riskBody.appendChild(tr);
+      });
+      const highCount = risks.filter(r => r.severity === 'High').length;
+      const medCount = risks.filter(r => r.severity === 'Medium').length;
+      riskSummary.textContent = `High: ${highCount} | Medium: ${medCount} | Total tracked: ${risks.length}`;
+
+      const currentWeek = weekStart(now);
+      const weekWindows = [3, 2, 1, 0].map(offset => {
+        const start = new Date(currentWeek);
+        start.setDate(currentWeek.getDate() - (offset * 7));
+        return { start, end: weekEnd(start) };
+      });
+
+      const datedEquity = equity
+        .map(r => ({ d: day(r.transaction_date), amount: n(r.amount_usd) }))
+        .filter(r => r.d)
+        .sort((a, b) => a.d - b.d);
+      const datedCosts = costs
+        .map(r => ({ d: day(r.cost_date), amount: n(r.amount_usd) }))
+        .filter(r => r.d)
+        .sort((a, b) => a.d - b.d);
+
+      const weeklyRiskCounts = weekWindows.map(w => {
+        const shiftIncidents = shifts.filter(r => {
+          const d = day(r.shift_date);
+          const text = `${r.delays || ''} ${r.safety_notes || ''}`;
+          return inRange(d, w.start, w.end) && /pump|water|fault|blast|safety|rust|impeller/i.test(text);
+        }).length;
+
+        const waterIncidents = water.filter(r => {
+          const d = day(r.capture_date);
+          const text = `${r.issues || ''} ${r.action_taken || ''}`;
+          return inRange(d, w.start, w.end) && /issue|fault|leak|service|break/i.test(text);
+        }).length;
+
+        const inflowToWeek = datedEquity.filter(r => r.d <= w.end).reduce((s, r) => s + r.amount, 0);
+        const spendToWeek = datedCosts.filter(r => r.d <= w.end).reduce((s, r) => s + r.amount, 0);
+        const expiredAtWeek = compliance.filter(r => {
+          const expiry = day(r.expiry_date);
+          return expiry && expiry < w.end;
+        }).length;
+        const dueSoonAtWeek = compliance.filter(r => {
+          const expiry = day(r.expiry_date);
+          if (!expiry || expiry < w.end) return false;
+          const diff = (expiry - w.end) / (1000 * 60 * 60 * 24);
+          return diff <= 30;
+        }).length;
+
+        let count = 0;
+        if ((shiftIncidents + waterIncidents) >= 2) count += 1;
+        if (spendToWeek > inflowToWeek) count += 1;
+        if (expiredAtWeek > 0) count += 1;
+        else if (dueSoonAtWeek > 0) count += 1;
+        return count;
+      });
+
+      const firstWeek = weeklyRiskCounts[0];
+      const lastWeek = weeklyRiskCounts[weeklyRiskCounts.length - 1];
+      const direction = lastWeek < firstWeek
+        ? 'improving'
+        : (lastWeek > firstWeek ? 'worsening' : 'flat');
+      riskTrend.textContent = `4-week trend (oldest->latest): ${weeklyRiskCounts.join(' -> ')} (${direction})`;
+
+      const shiftsLogged = shifts.length;
+      const safetyNoted = shifts.filter(r => safeText(r.safety_notes) !== '').length;
+      const safetyCoverage = shiftsLogged > 0 ? (safetyNoted / shiftsLogged) * 100 : 0;
+
+      kpiShifts.textContent = `${shiftsLogged}`;
+      kpiSafetyCoverage.textContent = `${safetyCoverage.toFixed(1)}%`;
+      kpiWaterIncidents.textContent = `${incidentMentions}`;
+      kpiComplianceExpired.textContent = `${expired}`;
+      ohsNote.textContent = `Simple OHS view from shift safety notes, water/pump issue logs, and compliance register. Due soon: ${dueSoon}.`;
+    }
+
+    function applyRolePolicy() {
+      const r = role.value;
+      const canInput = ['owner', 'adcd', 'onsite'].includes(r);
+      const canControl = ['owner'].includes(r);
+      fieldInputCard.style.opacity = canInput ? '1' : '0.55';
+      sprintControlCard.style.opacity = canControl ? '1' : '0.55';
+      saveInput.disabled = !canInput;
+      dispatchTask.disabled = !canControl;
+      sessionEnd.disabled = !canControl;
+
+      if (r === 'owner') permissionNote.innerHTML = 'Full access <span class="tag ok">owner</span>';
+      if (r === 'adcd') permissionNote.innerHTML = 'Input/edit data only <span class="tag warn">no backend changes</span>';
+      if (r === 'onsite') permissionNote.innerHTML = 'Input logs only <span class="tag warn">no sprint control</span>';
+      if (r === 'viewer') permissionNote.innerHTML = 'Read-only <span class="tag warn">no input</span>';
+    }
+
+    role.addEventListener('change', applyRolePolicy);
+    refreshDash.addEventListener('click', refreshDashboard);
+    window.addEventListener('load', () => {
+      applyRolePolicy();
+      refreshDashboard();
+    });
+  </script>
+</body>
+</html>

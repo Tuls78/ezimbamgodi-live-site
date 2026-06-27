@@ -1,0 +1,98 @@
+cost_date,category,description,amount_usd,paid_by,is_opex,reference,notes
+2024-10-07,capex,Compressor engine quote - 3 piston,1350.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:45,Quote from Kadoma.
+2024-10-07,capex,Changfa electric motor 10kw quote,1100.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:47,Quoted price for electric motor.
+2024-10-07,capex,2HP pump quote,150.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:57,Lowest price quoted in planning thread.
+2024-10-07,capex,Polypipe 100m quote,70.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:49,Quoted price from Kadoma.
+2024-10-07,capex,Jackhammer Y24 quote,200.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:88,Confirmed price in discussion thread.
+2024-10-08,capex,Pump purchase,150.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:122,Reported item as bought.
+2024-10-08,capex,DB purchase,45.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:123,Reported item as bought.
+2024-10-08,capex,Cable purchase,75.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:124,Reported item as bought.
+2024-10-08,capex,20KV electric motor purchase,1160.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:125,Reported item as bought.
+2024-10-08,capex,Compressor and jack hammer purchase,1490.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:127,Reported item as bought.
+2024-10-08,capex,Engine stand purchase,20.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:129,Reported item as bought.
+2024-10-08,capex,Pum pum purchase,90.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:130,Reported item as bought.
+2024-10-08,opex,Diesel for combi,80.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:132,Travel/logistics spend reported in purchase summary.
+2024-10-08,opex,Chisel long,10.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:133,Reported item as bought.
+2024-10-08,opex,Torch x3,15.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:134,Reported item as bought.
+2024-10-08,opex,Helmets,5.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:135,Reported item as bought.
+2024-10-09,capex,2HP pump with 45m head,0.00,Abel,No,WhatsApp Chat with Family Bus💎.txt:159,Specification confirmed; no purchase amount stated in this message.
+2024-10-09,opex,Chegutu consumables basket,266.50,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:162-177,Itemized consumables and household support purchased in Chegutu.
+2024-10-18,opex,Joining kit,6.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:245,Price quoted for listed urgent items.
+2024-10-18,opex,Containers 3x30l,15.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:246,Three containers at $5 each.
+2024-10-18,opex,Horrors/dynamite,78.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:247,30 units of explosives.
+2024-10-18,opex,Diesel 20 litres,30.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:248,Fuel required for operations.
+2024-10-18,opex,Extra pump change fuel,15.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:269,Cost mentioned for pump change fuel.
+2024-10-19,opex,Consumables budget top-up,150.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:257,Contribution toward consumables.
+2024-10-19,opex,Food allocation,50.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:263,Planned food allocation from consumables budget.
+2024-11-03,opex,Timbers,350.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:337,Consumables and support materials.
+2024-11-03,opex,Plastic rolls/pin/wire,100.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:338,Consumables and support materials.
+2024-11-03,opex,Tents,50.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:339,Consumables and support materials.
+2024-11-03,opex,Diesel,60.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:342,Weekly consumables list.
+2024-11-03,opex,Ignitor codes,100.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:343,Weekly consumables list.
+2024-11-03,opex,RD oil,21.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:344,Weekly consumables list.
+2024-11-03,opex,Belts,40.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:345,Weekly consumables list.
+2024-11-03,opex,Knock bits,30.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:346,Weekly consumables list.
+2024-11-03,opex,Food,200.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:347,Weekly consumables list.
+2024-11-03,opex,Rainsuits and gumboots,60.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:348-349,Listed as required protective items.
+2024-11-16,opex,Diesel,105.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:363,Logged in total costs list.
+2024-11-16,opex,Horrors,109.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:364,Logged in total costs list.
+2024-11-16,opex,Food,150.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:365,Logged in total costs list.
+2024-11-16,opex,Timbering,350.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:366,Logged in total costs list.
+2024-11-16,opex,Bits,30.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:367,Logged in total costs list.
+2024-11-16,opex,Lighting,20.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:368,Logged in total costs list.
+2024-11-16,opex,Powercode,5.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:369,Logged in total costs list.
+2024-11-16,opex,Plastics and pin,80.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:370,Logged in total costs list.
+2024-11-16,opex,Surveyor,30.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:371,Logged in total costs list.
+2024-12-03,opex,Rainsuits,20.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:401,Expanded weekly consumables list.
+2024-12-03,opex,Tent,30.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:402,Expanded weekly consumables list.
+2024-12-03,opex,Compressor belts,15.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:403,Expanded weekly consumables list.
+2024-12-03,opex,Alternator belt,15.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:404,Expanded weekly consumables list.
+2024-12-03,opex,Horrors,210.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:405,Expanded weekly consumables list.
+2024-12-03,opex,Diesel,110.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:406,Expanded weekly consumables list.
+2024-12-03,opex,Solar flood lights,105.00,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:412,Requested lighting for security and night work.
+2024-12-22,capex,4 core cable 40m,60.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:440,Equipment support item.
+2024-12-22,capex,70mm poly piping,77.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:441,Equipment support item.
+2024-12-22,capex,Joining kit,10.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:442,Equipment support item.
+2024-12-22,capex,Pipe connector,5.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:443,Equipment support item.
+2024-12-22,capex,Pump,410.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:444,Equipment support item.
+2024-12-22,opex,Fuel,25.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:445,Operational fuel for the pump setup.
+2025-01-28,opex,Electric ignitor code,280.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:503,Consumables and ignition support.
+2025-01-28,opex,Diesel half drum,150.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:504,Consumables and fuel.
+2025-01-28,opex,Compressor belts,15.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:505,Consumables and maintenance.
+2025-01-28,opex,Breaker,20.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:506,Consumables and maintenance.
+2025-01-28,opex,Lubricator,15.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:507,Consumables and maintenance.
+2025-01-28,opex,Tents,24.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:508,Consumables and support shelter.
+2025-01-28,opex,100m ignitor code,80.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:509,Consumables and ignition support.
+2025-01-28,opex,Diesel container,30.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:510,Consumables and fuel handling.
+2025-01-28,opex,Battery,5.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:511,Consumables and small support item.
+2025-01-28,opex,Maize,33.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:512,Food support item.
+2025-01-28,opex,Matemba and beans,24.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:513,Food support item.
+2025-01-28,opex,Chunks,5.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:514,Food support item.
+2025-01-28,opex,Sugar,10.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:515,Food support item.
+2025-01-28,opex,Gloria,4.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:516,Food support item.
+2025-01-28,opex,Zimgold,6.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:517,Food support item.
+2025-01-28,opex,RD oil,3.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:518,Maintenance item.
+2025-01-28,opex,Knockbit,7.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:519,Consumables and drilling support.
+2025-01-28,opex,Fuel and toll gates,80.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:520,Logistics and fuel.
+2025-02-20,opex,Fuel support,150.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:529,Sent for fuel.
+2025-02-27,opex,Electricity cable/connection adjustments,0.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:535-537,Problem noted with cabling and rising water table; no amount stated.
+2025-03-10,summary,Expenses through 10 March 2025,4429.34,Abel,Yes,WhatsApp Chat with Family Bus💎.txt:527-550,Cumulative expenses reported in the chat; captures cash transfer, license, fuel, timbering, supplies, and related costs.
+2025-04-19,opex,Maintenance and logistics bundle,352.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:560,Timberman, diesel, plastic, machine service, cable, and oil bundle.
+2025-04-19,opex,Secondary maintenance bundle,491.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:563,Diesel, mahora, transport, timing cover, injector pump, engine oil, and cleaner bundle.
+2025-09-30,opex,Current items and repairs bundle,900.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:724-747,Current items list reported as being around $900 in total.
+2025-10-06,capex,Pump repair estimate,175.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:757-758,Repair cost range was discussed as $170-$180; midpoint recorded as provisional estimate.
+2025-10-08,capex,Replacement pump purchase,450.00,Charles Dhewa,No,WhatsApp Chat with Family Bus💎.txt:762,Reported a new pump was bought for $450 and was in transit.
+2025-10-26,opex,Electrical cable and explosive support,110.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:773-774,Project payment plus shorttube explosive and electric cable support.
+2025-11-22,opex,Diesel drum,300.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:812,Diesel drum reported in service and maintenance list.
+2025-11-22,opex,Electric fuse,62.50,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:813,Electric fuse line item.
+2025-11-22,opex,Transport,20.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:814,Transport line item.
+2025-11-22,opex,Shear bearings,10.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:816,Repair line item.
+2025-11-22,opex,Injector pump,15.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:817,Repair line item.
+2025-11-22,opex,Rings,5.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:818,Repair line item.
+2025-11-22,opex,Prime bond,5.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:819,Repair line item.
+2025-11-22,opex,Engine cleaner,2.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:820,Repair line item.
+2025-11-22,opex,5 litre oil,20.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:821,Repair line item.
+2025-11-24,opex,Pump power cable,170.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:823-824,Cable cost reported while reconciling pump service needs.
+2025-11-24,opex,Transport pump collection,50.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:824,Transport cost reported for pump collection.
+2025-11-24,opex,Pump service impellers,70.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:826,Impeller servicing cost reported, with a parenthetical 50 also mentioned in the chat.
+2025-11-24,opex,Pump service labour,40.00,Charles Dhewa,Yes,WhatsApp Chat with Family Bus💎.txt:826,Labour cost reported for pump service.

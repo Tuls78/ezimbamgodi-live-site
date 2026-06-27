@@ -1,0 +1,6 @@
+item_name,unit,stock_on_hand,reorder_level,last_count_date,owner,notes
+Diesel,L,120,100,2026-06-26,Abel,Weekly top-up expected.
+Explosives,units,18,20,2026-06-26,Charles Dhewa,Below reorder threshold.
+Ignitor codes,units,36,25,2026-06-26,Charles Dhewa,Sufficient for current blast plan.
+Food packs,packs,14,12,2026-06-26,Abel,Review after next shift rotation.
+Timber supports,pieces,42,30,2026-06-26,Abel,Stock is healthy for current heading.

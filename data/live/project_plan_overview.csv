@@ -1,0 +1,10 @@
+phase,sequence,status,target_or_scope,estimated_cost_usd,notes,owner
+Pump out water and stabilize shaft,1,in-progress,Control inflow and keep shaft workable,1000,Includes additional support for water handling and operations continuity,CD/AD
+Shaft digging to target depth,2,in-progress,Advance shaft from 48m toward 50m,0,Target window agreed at 46-50m with current verified depth at 48m,Onsite/CD
+Current consumables package,3,required,Approx 420L package,800,Immediate consumables requirement from group call,AD
+Explosives and electric detonators,4,required,Blast support package,300,Current requirement for next cycle,CD
+Additional working capital top-up,5,required,Short-term liquidity cover,1000,Bridge capital to complete pre-tunneling activities,Owner/Financiers
+Tunnelling,6,planned,Advance 5-9m tunnel section,0,Starts after depth and water-control gate are met,Onsite/CD
+Sampling and assaying,7,planned,Indicative grade checkpoint around 0.3 to <3 g/t,0,Use results to validate ore continuity before scaling,CD/Owner
+Ore mining start and processing,8,planned,Begin ore extraction then milling/smelting,0,Commence once tunnel and assay checkpoints are acceptable,Onsite/CD
+Sales and project self-funding cycle,9,planned,Sell proceeds and recycle capital into operations,0,Transition from sponsor-heavy funding to internally funded operations,Owner/Financiers
